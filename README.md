@@ -35,6 +35,22 @@
 
 ---
 
+## 🎬 核心玩法实机演示（30 秒 Demo）
+
+<div align="center">
+  <a href="https://asukakenway.github.io/sprout-isles-showcase/#demo" title="点击打开高清 MP4 播放器">
+    <img src="shots/demo-preview.webp" alt="芽灵群岛 v3.2.0 30秒核心玩法实机演示" width="92%" />
+  </a>
+  <br />
+  <sub>
+    <b>演示内容</b>：浮岛航线大地图 → 启程闯关 → 英语作答触发三灵接力与词义技能特效 → 错词巩固与复仇弱点 → 精灵仓库 / 孵化温室 / 海畔家园
+    <br />
+    ▶️ <a href="https://asukakenway.github.io/sprout-isles-showcase/#demo"><b>点击进入在线展示页播放 30 秒高清 MP4 视频（支持暂停与进度拖动）</b></a>
+  </sub>
+</div>
+
+---
+
 ## 🎮 实机成品画面展示
 
 > 以下画面均截取自《芽灵群岛 v3.2.0》真实运行成品（已统一添加演示水印）。
