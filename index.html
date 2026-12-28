@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>芽灵群岛 Sprout Isles v3.2.0 · 跨端奇幻精灵养成与英语冒险成品展示</title>
+  <meta name="description" content="《芽灵群岛 Sprout Isles》v3.2.0 成品展示 —— 131 种原创精灵与四大终阶神兽，融合单词记忆、句子翻译与口语自查的三灵接力回合冒险游戏，覆盖 Web、Android 与微信小游戏三端。" />
+  <meta property="og:title" content="芽灵群岛 Sprout Isles · 跨端奇幻精灵养成与英语冒险" />
+  <meta property="og:description" content="131 种原创精灵 × 三灵接力英语回合战斗 × Web / Android / 微信小游戏三端成品展示" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="shots/hub-desktop.webp" />
+  <style>
+    :root {
+      --bg: #f7f4eb;
+      --bg-alt: #efeadd;
+      --surface: #fffdf8;
+      --ink: #142c24;
+      --ink-soft: #466056;
+      --ink-muted: #6c8278;
+      --emerald: #174c3c;
+      --emerald-mid: #246c55;
+      --emerald-light: #e2f2eb;
+      --gold: #cf8c26;
+      --gold-soft: #f5d896;
+      --gold-bg: #fdf4df;
+      --border: rgba(23, 76, 60, 0.12);
+      --shadow-sm: 0 6px 20px rgba(16, 46, 38, 0.06);
+      --shadow-md: 0 18px 42px rgba(16, 46, 38, 0.11);
+      --shadow-lg: 0 28px 70px rgba(10, 32, 26, 0.24);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: min(1200px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 14px 0;
+      transition: background 0.28s ease, box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+    }
+    .nav.scrolled {
+      background: rgba(247, 244, 235, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 24px rgba(16, 46, 38, 0.08);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: #fff;
+      transition: color 0.28s ease;
+    }
+    .nav.scrolled .brand { color: var(--emerald); }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #34a078, #174c3c);
+      display: grid; place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 6px 16px rgba(10, 32, 26, 0.28);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .nav.scrolled .nav-links { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--gold-soft); }
+    .nav.scrolled .nav-links a:hover { color: var(--emerald); }
+    .nav-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      white-space: nowrap;
+    }
+    .nav.scrolled .nav-badge {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 114px 0 96px;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(86, 212, 162, 0.24), transparent 42%),
+        radial-gradient(circle at 18% 72%, rgba(230, 174, 72, 0.18), transparent 45%),
+        linear-gradient(135deg, #0d2b23 0%, #164638 52%, #103229 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 243, 212, 0.14);
+      border: 1px solid rgba(245, 216, 150, 0.4);
+      color: #fde4a4;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #6bf0b4;
+      box-shadow: 0 0 10px #6bf0b4;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.6vw, 3.7rem);
+      line-height: 1.15;
+      color: #fffdf7;
+      margin-bottom: 14px;
+    }
+    .hero h1 span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+      font-weight: 600;
+      color: #9cebd0;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+    .hero-desc {
+      font-size: 1.02rem;
+      color: rgba(244, 250, 247, 0.88);
+      margin-bottom: 24px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 30px;
+    }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f4faf7;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e5a93c, #c97f1d);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(201, 127, 29, 0.36);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(201, 127, 29, 0.46); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
+
+    /* Hero Device Mockups */
+    .hero-devices {
+      position: relative;
+      padding: 8px 0 26px;
+    }
+    .desktop-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0d221c;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-lg);
+      cursor: zoom-in;
+    }
+    .frame-bar {
+      height: 30px;
+      padding: 0 14px;
+      background: #142f27;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .frame-dots { display: flex; gap: 6px; }
+    .frame-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .frame-dots i:nth-child(1) { background: #ef6f6c; }
+    .frame-dots i:nth-child(2) { background: #f2c14e; }
+    .frame-dots i:nth-child(3) { background: #5dd39e; }
+    .frame-title { font-size: 0.72rem; color: rgba(255, 255, 255, 0.65); font-weight: 600; }
+
+    .mobile-float {
+      position: absolute;
+      right: -14px;
+      bottom: -8px;
+      width: 175px;
+      border-radius: 24px;
+      padding: 7px;
+      background: #10241e;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .mobile-float:hover { transform: translateY(-5px); }
+    .mobile-float img { border-radius: 17px; }
+
+    /* KPI Strip */
+    .kpi-wrap {
+      position: relative;
+      z-index: 5;
+      margin-top: -42px;
+      margin-bottom: 66px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-item { text-align: center; padding: 4px 8px; position: relative; }
+    .kpi-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -7px; top: 18%; bottom: 18%;
+      width: 1px;
+      background: var(--border);
+    }
+    .kpi-num {
+      font-size: 1.95rem;
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, var(--emerald), #2e8e6c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .kpi-label { margin-top: 6px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+    .kpi-sub { font-size: 0.76rem; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 74px 0; }
+    .section-head {
+      max-width: 720px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+    .section-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--emerald-light);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--ink-soft); font-size: 1rem; }
+
+    /* Interactive Finished-Game Tour */
+    .tour-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .tour-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .tour-tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--bg-alt);
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tour-tab:hover { color: var(--emerald); border-color: rgba(23, 76, 60, 0.28); }
+    .tour-tab.active {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(23, 76, 60, 0.24);
+    }
+    .tour-stage {
+      display: grid;
+      grid-template-columns: 1.45fr 0.55fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .tour-screen {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #102a23;
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .tour-screen img { width: 100%; height: auto; }
+    .zoom-hint {
+      position: absolute;
+      top: 12px; right: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(12, 34, 28, 0.72);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .tour-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tour-meta .step-pill {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: #9e640b;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .tour-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      color: var(--ink);
+    }
+    .tour-meta p { font-size: 0.94rem; color: var(--ink-soft); }
+    .tour-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .tour-points li {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      padding-left: 18px;
+      position: relative;
+    }
+    .tour-points li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--emerald-mid);
+      font-size: 0.8rem;
+    }
+
+    /* Cross-Device Battle Showcase */
+    .battle-section { background: var(--bg-alt); }
+    .battle-showcase {
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shot-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .shot-card img { border-radius: 12px; width: 100%; }
+    .shot-card.mobile-card {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .shot-caption {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--emerald);
+      padding: 0 4px;
+    }
+    .shot-caption span { color: var(--ink-muted); font-weight: 600; font-size: 0.78rem; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .pillar-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-box h4 { font-size: 0.98rem; color: var(--emerald); margin-bottom: 6px; }
+    .pillar-box p { font-size: 0.86rem; color: var(--ink-soft); }
+
+    /* Product Loops */
+    .loops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .loop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .loop-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      background: var(--emerald-light);
+    }
+    .loop-card h3 { font-size: 1.18rem; color: var(--ink); }
+    .loop-card p { font-size: 0.92rem; color: var(--ink-soft); }
+    .loop-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .loop-list li {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      padding-left: 18px;
+      position: relative;
+    }
+    .loop-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.78rem;
+    }
+
+    /* Platforms & Milestones */
+    .platform-section {
+      background: linear-gradient(135deg, #0f3127 0%, #19483a 55%, #11352a 100%);
+      color: #fff;
+    }
+    .platform-section .section-tag { background: rgba(255, 255, 255, 0.14); color: #a9f2d4; }
+    .platform-section .section-head h2 { color: #fff; }
+    .platform-section .section-head p { color: rgba(240, 249, 245, 0.82); }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+    .platform-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+    }
+    .platform-card .p-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(107, 240, 180, 0.18);
+      color: #8df5c6;
+      margin-bottom: 12px;
+    }
+    .platform-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .platform-card p { font-size: 0.9rem; color: rgba(240, 249, 245, 0.82); }
+
+    .milestone-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .milestone {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .milestone span { display: block; font-size: 0.78rem; font-weight: 800; color: var(--gold-soft); margin-bottom: 6px; }
+    .milestone strong { display: block; font-size: 0.96rem; margin-bottom: 4px; }
+    .milestone p { font-size: 0.82rem; color: rgba(240, 249, 245, 0.75); }
+
+    /* Footer */
+    footer {
+      padding: 44px 0;
+      text-align: center;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--emerald); }
+    .footer-note { margin-top: 8px; font-size: 0.8rem; color: var(--ink-muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(8, 22, 18, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1180px, 95vw);
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .tour-stage, .battle-showcase, .loops-grid, .platform-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .kpi-item::after { display: none; }
+      .pillars-grid, .milestone-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .mobile-float { position: static; width: 220px; margin: 18px auto 0; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars-grid, .milestone-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="topNav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">🌿</span>
+        <span>芽灵群岛 · Sprout Isles</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#tour">实机成品巡礼</a>
+        <a href="#battle">核心玩法展示</a>
+        <a href="#loops">产品闭环</a>
+        <a href="#platforms">三端交付</a>
+      </nav>
+      <span class="nav-badge">v3.2.0 成品展示</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="dot"></span>跨端独立成品 · 精灵养成 × 英语回合冒险</div>
+          <h1>芽灵群岛<span>Sprout Isles · Word Relay Adventure</span></h1>
+          <p class="hero-desc">
+            一款融合 131 种原创精灵养成与英语词汇冒险的跨端成品游戏。玩家在单词记忆、句子翻译与口语自查的随机轮换中触发三灵接力战斗，集齐三题激活强化连携，并通过答题驱动孵化、家园建设与羁绊成长。
+          </p>
+          <div class="hero-pills">
+            <span class="pill">131 种原创精灵与四大神兽</span>
+            <span class="pill">Web / Android / 微信小游戏</span>
+            <span class="pill">零氪健康经济闭环</span>
+            <span class="pill">离线可用 · 隐私优先</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#tour" class="btn btn-primary">浏览实机成品界面 ↓</a>
+            <a href="#loops" class="btn btn-secondary">查看产品设计与商业闭环</a>
+          </div>
+        </div>
+
+        <div class="hero-devices">
+          <div class="desktop-frame" data-zoom="shots/hub-desktop.webp">
+            <div class="frame-bar">
+              <div class="frame-dots"><i></i><i></i><i></i></div>
+              <span class="frame-title">芽灵群岛 v3.2.0 · 桌面端实机画面</span>
+              <span></span>
+            </div>
+            <img src="shots/hub-desktop.webp" alt="芽灵群岛浮岛航线桌面端实机界面" />
+          </div>
+          <div class="mobile-float" data-zoom="shots/battle-mobile.webp" title="点击放大查看手机竖屏实战">
+            <img src="shots/battle-mobile.webp" alt="芽灵群岛手机竖屏三灵接力战斗实机界面" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <div class="container kpi-wrap">
+      <div class="kpi-grid">
+        <div class="kpi-item">
+          <div class="kpi-num">131</div>
+          <div class="kpi-label">原创精灵与神兽</div>
+          <div class="kpi-sub">低 / 中 / 高 / 终阶全梯队</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">3 端</div>
+          <div class="kpi-label">全平台统一交付</div>
+          <div class="kpi-sub">Web · Android · 微信小游戏</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">4×6</div>
+          <div class="kpi-label">阶梯词库进阶</div>
+          <div class="kpi-sub">4 难度起点 · 6 级动态成长</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">11 类</div>
+          <div class="kpi-label">词义技能特效</div>
+          <div class="kpi-sub">三灵接力 · 三重共鸣连携</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">0 氪</div>
+          <div class="kpi-label">健康激励经济</div>
+          <div class="kpi-sub">移除充值 · 每日免费生命与星尘</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Finished-Product Tour -->
+    <section id="tour">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Finished Product Tour</span>
+          <h2>完整游戏实机成品巡礼</h2>
+          <p>所有画面均截取自《芽灵群岛 v3.2.0》真实运行成品，涵盖大世界航线、三灵接力战斗、131 精灵图鉴仓库、玻璃孵化温室、海畔家园与零氪精灵商店。</p>
+        </div>
+
+        <div class="tour-box">
+          <div class="tour-tabs" id="tourTabs" role="tablist"></div>
+          <div class="tour-stage">
+            <div class="tour-screen" id="tourScreenWrap">
+              <img id="tourImg" src="shots/hub-desktop.webp" alt="浮岛航线主界面" />
+              <span class="zoom-hint">点击查看大图</span>
+            </div>
+            <div class="tour-meta">
+              <span class="step-pill" id="tourBadge">模块 01 · 世界探索</span>
+              <h3 id="tourTitle">浮岛航线 · 群岛大地图</h3>
+              <p id="tourDesc">手绘水彩风格的海域航线地图，串联 10 章 50 关冒险与海域 Boss 试炼，直观呈现队伍编成、难度切换、每日生命与成长手账。</p>
+              <ul class="tour-points" id="tourPoints"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Gameplay & Cross-Device Battle -->
+    <section id="battle" class="battle-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Core Gameplay</span>
+          <h2>三灵接力 × 横竖屏自适应英语战斗</h2>
+          <p>一次作答即可驱动三只精灵协同出击。针对桌面横屏与手机竖屏分别定制布局，单手触控同样流畅顺手。</p>
+        </div>
+
+        <div class="battle-showcase">
+          <div class="shot-card" data-zoom="shots/battle-desktop.webp">
+            <img src="shots/battle-desktop.webp" alt="桌面横屏三灵接力英语战斗实机界面" />
+            <div class="shot-caption">
+              桌面端横屏战场 · 三重共鸣与战术技能栏
+              <span>点击查看大图</span>
+            </div>
+          </div>
+          <div class="shot-card mobile-card" data-zoom="shots/battle-mobile.webp">
+            <img src="shots/battle-mobile.webp" alt="手机竖屏三灵接力英语战斗实机界面" />
+            <div class="shot-caption">
+              手机竖屏适配 · 整行大按钮
+              <span>点击放大</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-box">
+            <h4>三题轮换 · 三重共鸣</h4>
+            <p>单词记忆、句子翻译与口语自查随机轮换，三种题型各成功一次即激活高燃「强化连携」。</p>
+          </div>
+          <div class="pillar-box">
+            <h4>三大战术实时决策</h4>
+            <p>答题同步选择「迅捷普攻（限时暴击）」、「语义重击」或「战吼破招」，兼顾学习与策略深度。</p>
+          </div>
+          <div class="pillar-box">
+            <h4>11 类词义专属特效</h4>
+            <p>依据词汇语义自动触发火焰、潮汐、护盾、星辉等动态技能演出，配合骨骼动画反馈十足。</p>
+          </div>
+          <div class="pillar-box">
+            <h4>错题复仇反制机制</h4>
+            <p>答错的词会转化为敌方「复仇弱点」，同题纠错不重复扣命，再次攻克还可额外收获 +5 羁绊。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Loops & Commercial Design -->
+    <section id="loops">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Product Design & Value</span>
+          <h2>「学习 × 成长」三大正循环与健康经济体系</h2>
+          <p>兼顾玩家口碑与产品可持续性：将每一次英语练习直接转化为可见的精灵成长，并建立公平克制、无逼氪压力的生态。</p>
+        </div>
+
+        <div class="loops-grid">
+          <div class="loop-card">
+            <div class="loop-icon">🌱</div>
+            <h3>学习驱动的养成闭环</h3>
+            <p>用清晰且治愈的养成正反馈替代枯燥打卡，让学习意愿自然延续。</p>
+            <ul class="loop-list">
+              <li>答词闯关直接加速森语蛋、极光蛋与星冠蛋孵化</li>
+              <li>羁绊 30 / 60 / 100 级解锁阶梯被动与最近掌握词气泡</li>
+              <li>累计掌握 15 词触发「精灵词域觉醒」与全局词域共鸣</li>
+            </ul>
+          </div>
+
+          <div class="loop-card">
+            <div class="loop-icon">⚖️</div>
+            <h3>零氪透明的经济循环</h3>
+            <p>全面移除充值入口，采用“每日免费 + 可选激励 + 稳定保底”的友好设计。</p>
+            <ul class="loop-list">
+              <li>每日 6 点免费生命（北京时间零点恢复），同题纠错不重复扣</li>
+              <li>完整观看激励广告恢复 1 点生命，未使用额度跨日保留</li>
+              <li>每日任务与成长合计上限 100 星尘，1000 星尘保底兑换高阶精灵</li>
+            </ul>
+          </div>
+
+          <div class="loop-card">
+            <div class="loop-icon">🛡️</div>
+            <h3>离线友好与隐私优先</h3>
+            <p>轻量化单机架构，随时随地即开即玩，充分尊重学习者的数据隐私。</p>
+            <ul class="loop-list">
+              <li>本地原子化存档支持手动导入导出，稳定可靠</li>
+              <li>口语练习录音仅在本机临时留存回听，绝不上传云端</li>
+              <li>开局即赠 600 叶币、3 星尘、8 浆果与两枚森语蛋，零门槛上手</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Platform & Milestones -->
+    <section id="platforms" class="platform-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Cross-Platform Delivery</span>
+          <h2>一核三端覆盖与 v3.2.0 交付里程碑</h2>
+          <p>同一套经过 126 项规则校验的核心玩法与美术体系，完整落地 Web、Android 与微信小游戏三大平台。</p>
+        </div>
+
+        <div class="platform-grid">
+          <div class="platform-card">
+            <span class="p-badge">Web 网页端</span>
+            <h3>桌面与移动浏览器全兼容</h3>
+            <p>60FPS 骨骼动画与动态特效渲染，横屏大视野与竖屏单手触控无缝切换。</p>
+          </div>
+          <div class="platform-card">
+            <span class="p-badge">Android 原生端</span>
+            <h3>离线容器 + 原生能力桥接</h3>
+            <p>独立安装包交付，集成离线运行容器、原生录音权限管理、激励视频回调与本地存档导入导出。</p>
+          </div>
+          <div class="platform-card">
+            <span class="p-badge">微信小游戏端</span>
+            <h3>资源分包与轻量化触控优化</h3>
+            <p>专为微信生态定制的分包加载结构与竖屏交互，与主端保持完全一致的游戏规则与成长曲线。</p>
+          </div>
+        </div>
+
+        <div class="milestone-bar">
+          <div class="milestone">
+            <span>阶段 01</span>
+            <strong>三灵接力核心原型</strong>
+            <p>确立单词、翻译、口语三题轮换与回合战斗骨架。</p>
+          </div>
+          <div class="milestone">
+            <span>阶段 02</span>
+            <strong>131 精灵与四大神兽</strong>
+            <p>完成全阶原创精灵体系、手绘场景与 11 类词义特效。</p>
+          </div>
+          <div class="milestone">
+            <span>阶段 03</span>
+            <strong>骨骼动画与品质升级</strong>
+            <p>接入高精骨骼动画、动态光效与横竖屏深度打磨。</p>
+          </div>
+          <div class="milestone">
+            <span>阶段 04 · 当前版本</span>
+            <strong>v3.2.0 三端完整交付</strong>
+            <p>Web / Android / 微信小游戏全线就绪，规则校验全通过。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>芽灵群岛 · Sprout Isles</strong> — v3.2.0 成品展示页</div>
+      <div class="footer-note">本页面仅展示游戏运行成品与产品设计成果，不公开源代码，亦不提供任何独立美术素材下载。</div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <img id="lightboxImg" src="" alt="放大预览" />
+  </div>
+
+  <script>
+    const nav = document.getElementById('topNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 36);
+    }, { passive: true });
+
+    // Finished-Product Tour Data
+    const tours = [
+      {
+        tab: '浮岛航线',
+        badge: '模块 01 · 世界探索',
+        img: 'shots/hub-desktop.webp',
+        title: '浮岛航线 · 群岛大地图',
+        desc: '手绘水彩风格的海域航线地图，串联 10 章 50 关冒险与海域 Boss 试炼，清晰呈现队伍编成、难度切换、每日生命与成长手账。',
+        points: ['5 岛连桥渐进推图，直面海域终阶 Boss', '支持小学至雅思/托福多档词库随时切换', '一键直达孵化室、家园收浆果与海域航图']
+      },
+      {
+        tab: '三灵接力战斗',
+        badge: '模块 02 · 核心玩法',
+        img: 'shots/battle-desktop.webp',
+        title: '三灵接力 · 英语回合战斗',
+        desc: '将词汇辨认、译句与口语自查无缝融入 3v3 回合对战，答对即触发三灵接力与词义技能特效，集齐三题释放「三重共鸣」。',
+        points: ['迅捷普攻 / 语义重击 / 战吼破招三大战术卡片', '内置标准读音、慢速朗读与残血词语捕捉', '自动连战与首战引导，新手零门槛上手']
+      },
+      {
+        tab: '精灵仓库图鉴',
+        badge: '模块 03 · 131 全图鉴',
+        img: 'shots/warehouse-desktop.webp',
+        title: '精灵仓库 · 131 种原创伙伴',
+        desc: '完整收录低阶 58、中阶 37、高阶 32 与终阶 4 位神兽，支持按阶位筛选、搜索与快速编辑三灵出战阵容。',
+        points: ['全阶位手绘立绘与骨骼动画实机渲染', '清晰展示生命、速度、定位与羁绊成长', '一键查看完整精灵档案与专属战斗天赋']
+      },
+      {
+        tab: '温室孵化室',
+        badge: '模块 04 · 学习加速养成',
+        img: 'shots/hatchery-desktop.webp',
+        title: '温室孵化室 · 答词破壳新生',
+        desc: '在阳光充沛的玻璃温室中培育森语蛋、极光蛋与星冠蛋，每一次答对英语题都会直接加速孵化进度。',
+        points: ['答题学习直接驱动孵化计时，正向反馈明确', '同蛋种连歪 2 次必出新，重复返还叶币与亲密度', '支持升级温室解锁更多并行孵化槽位']
+      },
+      {
+        tab: '我的家园',
+        badge: '模块 05 · 治愈陪伴',
+        img: 'shots/home-desktop.webp',
+        title: '海畔家园 · 星露之屿',
+        desc: '属于玩家与精灵伙伴的临海治愈港湾：升级温暖树屋与浆果花圃获取离线收成，通过家园词铃与伙伴亲密互动。',
+        points: ['温暖树屋提升离线储存上限，轻松护肝', '浆果花圃持续产出叶币与喂养浆果', '家园词铃回顾已学词汇，温故知新']
+      },
+      {
+        tab: '精灵商店',
+        badge: '模块 06 · 零氪友好经济',
+        img: 'shots/shop-desktop.webp',
+        title: '精灵商店 · 零氪保底兑换',
+        desc: '已移除所有充值入口，玩家完全通过闯关与日常任务积累叶币与星尘，在蛋铺、领养与补给区稳步集齐心仪伙伴。',
+        points: ['森语蛋 / 极光蛋 / 星冠蛋均设防连歪保底', '1000 星尘稳定保底兑换高阶精灵', '全程零付费门槛，健康公平的长线收集体验']
+      }
+    ];
+
+    const tourTabs = document.getElementById('tourTabs');
+    const tourImg = document.getElementById('tourImg');
+    const tourScreenWrap = document.getElementById('tourScreenWrap');
+
+    function setTour(idx) {
+      const t = tours[idx];
+      tourTabs.querySelectorAll('.tour-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      tourImg.src = t.img;
+      tourImg.alt = t.title;
+      tourScreenWrap.dataset.zoom = t.img;
+      document.getElementById('tourBadge').textContent = t.badge;
+      document.getElementById('tourTitle').textContent = t.title;
+      document.getElementById('tourDesc').textContent = t.desc;
+      document.getElementById('tourPoints').innerHTML = t.points.map(p => `<li>${p}</li>`).join('');
+    }
+
+    tourTabs.innerHTML = tours.map((t, i) => `
+      <button class="tour-tab ${i === 0 ? 'active' : ''}" data-idx="${i}" type="button">${t.tab}</button>
+    `).join('');
+    tourTabs.querySelectorAll('.tour-tab').forEach(btn => {
+      btn.addEventListener('click', () => setTour(Number(btn.dataset.idx)));
+    });
+    setTour(0);
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(src) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    }
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.zoom));
+    });
+    tourScreenWrap.addEventListener('click', () => openLightbox(tourScreenWrap.dataset.zoom));
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+  </script>
+</body>
+</html>
