@@ -7,7 +7,7 @@
 ![Version](https://img.shields.io/badge/Version-v3.2.0-174c3c?style=for-the-badge)
 ![Spirits](https://img.shields.io/badge/原创精灵-131_种_(含4大神兽)-246c55?style=for-the-badge)
 ![Platforms](https://img.shields.io/badge/跨三端-Web_%7C_Android_%7C_微信小游戏-cf8c26?style=for-the-badge)
-![Source](https://img.shields.io/badge/Source_Code-Private_闭源保护-555555?style=for-the-badge)
+![License](https://img.shields.io/badge/License-All_Rights_Reserved-555555?style=for-the-badge)
 
 🌐 **[点击打开在线交互展示页（GitHub Pages）](https://asukakenway.github.io/sprout-isles-showcase/)**
 
@@ -101,7 +101,8 @@
 
 ---
 
-## 🔒 声明
+## License
 
-- 本项目游戏源代码为**私有闭源项目**，本仓库仅用于对外展示《芽灵群岛》成品界面与产品设计成果。
-- 仓库内**不包含任何游戏源代码，亦不提供任何独立美术/精灵素材文件**，请勿未经授权提取或商用页面截图。
+Copyright © 2026 AsukaKenway. **All Rights Reserved.**
+
+This repository is a public product showcase for **Sprout Isles (芽灵群岛)**. All game source code, visual assets, and screenshots are proprietary and are not licensed under an open-source license. See [LICENSE](./LICENSE) for details.
